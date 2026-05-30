@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "GitHub Developer Analytics Platform",
+    "_postman_id": "aefab8a5-52cc-49fd-bd85-github-analytics",
+    "description": "Postman collection for the GitHub Developer Analytics Platform API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "username",
+      "value": "sairamanuja"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/analyze"
+      }
+    },
+    {
+      "name": "Reanalyze Profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/reanalyze"
+      }
+    },
+    {
+      "name": "Get All Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles?page=1&limit=10&sort=followers"
+      }
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{username}}"
+      }
+    },
+    {
+      "name": "Get Profile Languages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/languages"
+      }
+    },
+    {
+      "name": "Get Top Repositories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/top-repositories"
+      }
+    },
+    {
+      "name": "Get Recommendations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/recommendations"
+      }
+    },
+    {
+      "name": "Export Profile Report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/{{username}}/report"
+      }
+    },
+    {
+      "name": "Compare Profiles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user1\": \"sairamanuja\",\n  \"user2\": \"octocat\"\n}"
+        },
+        "url": "{{baseUrl}}/api/compare"
+      }
+    },
+    {
+      "name": "Leaderboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaderboard?limit=10"
+      }
+    },
+    {
+      "name": "Platform Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stats"
+      }
+    },
+    {
+      "name": "Search Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/search?language=JavaScript"
+      }
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/profiles/{{username}}"
+      }
+    }
+  ]
+}
